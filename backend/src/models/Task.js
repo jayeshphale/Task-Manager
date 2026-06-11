@@ -1,0 +1,17 @@
+const mongoose = require('mongoose');
+
+const STATUS = ['todo', 'in-progress', 'done'];
+
+const taskSchema = new mongoose.Schema(
+  {
+    title: { type: String, required: true },
+    description: { type: String },
+    status: { type: String, enum: STATUS, default: 'todo' },
+    dueDate: { type: Date },
+    user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model('Task', taskSchema);
+module.exports.STATUS = STATUS;
